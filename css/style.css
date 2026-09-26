@@ -2677,7 +2677,15 @@ body.is-loaded .loader {
 }
 
 .blog-card .blog-image {
-  min-height: 190px;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.blog-card .blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .blog-sidebar,
@@ -3365,8 +3373,15 @@ body.is-loaded .loader {
     grid-template-columns: 1fr;
   }
 
+  .featured-post {
+    gap: 16px;
+    margin-bottom: 22px;
+    padding: 20px;
+  }
+
   .featured-post .blog-image {
     aspect-ratio: 16 / 9;
+    max-height: 220px;
   }
 
   .service-sidebar,

@@ -226,6 +226,8 @@ async function loadBlogList() {
 
   featuredEl.innerHTML = renderFeatured(featured);
   gridEl.innerHTML = rest.map(renderCard).join('');
+  featuredEl.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+  gridEl.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
 
   if (popularEl) {
     popularEl.className = 'sidebar-links';
