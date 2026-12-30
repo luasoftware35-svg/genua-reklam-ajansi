@@ -12,21 +12,21 @@ const DEFAULT_PHONE = '0551 124 53 06';
 const DEFAULT_EMAIL = 'hello@genuadigital.com';
 
 const SERVICE_LINKS = [
-  ['dijital-reklam.html', 'Dijital Reklam'],
-  ['sosyal-medya.html', 'Sosyal Medya'],
-  ['marka-tasarim.html', 'Marka Tasarımı'],
-  ['icerik-uretimi.html', 'İçerik Üretimi'],
-  ['seo.html', 'SEO'],
-  ['web-tasarim.html', 'Web Tasarım'],
+  ['/dijital-reklam', 'Dijital Reklam'],
+  ['/sosyal-medya', 'Sosyal Medya'],
+  ['/marka-tasarim', 'Marka Tasarımı'],
+  ['/icerik-uretimi', 'İçerik Üretimi'],
+  ['/seo', 'SEO'],
+  ['/web-tasarim', 'Web Tasarım'],
 ];
 
 const QUICK_LINKS = [
-  ['hakkimizda.html', 'Hakkımızda'],
-  ['projelerimiz.html', 'Referanslar'],
-  ['portfolyo.html', 'İşlerimiz'],
-  ['blog.html', 'Blog'],
-  ['iletisim.html', 'İletişim'],
-  ['teklif-al.html', 'Teklif Al'],
+  ['/hakkimizda', 'Hakkımızda'],
+  ['/projelerimiz', 'Referanslar'],
+  ['/portfolyo', 'İşlerimiz'],
+  ['/blog', 'Blog'],
+  ['/iletisim', 'İletişim'],
+  ['/teklif-al', 'Teklif Al'],
 ];
 
 const SOCIAL_LINKS = [
@@ -148,11 +148,11 @@ function applyAddresses(office, studio, customOfficeEmbed) {
 }
 
 function updateNavLabels() {
-  document.querySelectorAll('a[href="projelerimiz.html"]').forEach((link) => {
+  document.querySelectorAll('a[href="projelerimiz.html"], a[href="/projelerimiz"]').forEach((link) => {
     if (link.closest('.nav-menu')) link.textContent = 'Referanslar';
   });
 
-  document.querySelectorAll('a[href="portfolyo.html"]').forEach((link) => {
+  document.querySelectorAll('a[href="portfolyo.html"], a[href="/portfolyo"]').forEach((link) => {
     if (link.closest('.nav-menu')) link.textContent = 'İşlerimiz';
   });
 }
@@ -212,7 +212,7 @@ function normalizeFooter(settings) {
     ensureSocialLinks(footer.querySelector('.footer-brand'), settings);
 
     footer.querySelectorAll('.footer-bottom a').forEach((link) => {
-      if (/gizlilik/i.test(link.textContent)) link.href = 'gizlilik-politikasi.html';
+      if (/gizlilik/i.test(link.textContent)) link.href = '/gizlilik-politikasi';
     });
   });
 }
@@ -286,7 +286,7 @@ function initAnalytics(settings) {
 
 function fireDeferredAnalyticsEvents() {
   const pendingLead = window.sessionStorage?.getItem('genua_pending_lead');
-  if (pendingLead && /tesekkurler\.html$/i.test(window.location.pathname)) {
+  if (pendingLead && /\/tesekkurler(?:\.html)?$/i.test(window.location.pathname)) {
     window.sessionStorage.removeItem('genua_pending_lead');
     trackAnalyticsEvent('generate_lead', {
       form_type: pendingLead,
@@ -353,17 +353,17 @@ async function fetchSiteSettings() {
 
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = 'css/genua-chat.css';
+  style.href = '/css/genua-chat.css';
   style.setAttribute('data-genua-chat', 'true');
   document.head.appendChild(style);
 
   const rules = document.createElement('script');
-  rules.src = 'js/genua-chat-rules.js';
+  rules.src = '/js/genua-chat-rules.js';
   rules.defer = true;
   document.body.appendChild(rules);
 
   const script = document.createElement('script');
-  script.src = 'js/genua-chat.js';
+  script.src = '/js/genua-chat.js';
   script.defer = true;
   document.body.appendChild(script);
 }

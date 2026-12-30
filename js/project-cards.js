@@ -24,17 +24,18 @@ function projectCardLink(project, options = {}) {
   if (project.project_url) return project.project_url;
   if (project.href) return project.href;
   if (options.preferCaseStudy && hasCaseStudy(project) && project.slug) {
-    return `vaka-analizi.html?slug=${encodeURIComponent(project.slug)}`;
+    return `/vaka-analizi?slug=${encodeURIComponent(project.slug)}`;
   }
-  if (hasCaseStudy(project) && project.slug) return `vaka-analizi.html?slug=${encodeURIComponent(project.slug)}`;
-  if (project.slug) return `vaka-analizi.html?slug=${encodeURIComponent(project.slug)}`;
-  return 'projelerimiz.html';
+  if (hasCaseStudy(project) && project.slug) return `/vaka-analizi?slug=${encodeURIComponent(project.slug)}`;
+  if (project.slug) return `/vaka-analizi?slug=${encodeURIComponent(project.slug)}`;
+  return '/projelerimiz';
 }
 
-function projectOverlayLabel(project) {
+function projectOverlayLabel(project, options = {}) {
+  if (options.useModal) return 'Proje Özeti';
   if (project.project_url) return 'Marka Sitesi';
   if (hasCaseStudy(project)) return 'Vaka Analizi';
-  if (project.href === 'projelerimiz.html') return 'Referanslar';
+  if (project.href === 'projelerimiz.html' || project.href === '/projelerimiz') return 'Referanslar';
   return 'İncele';
 }
 
@@ -62,19 +63,20 @@ function renderProjectVisual(project, index) {
 }
 
 function renderProjectCard(project, index, options = {}) {
-  const href = projectCardLink(project, options);
-  const useModal = options.useModal && href === '#';
+  const href = options.useModal ? '#' : projectCardLink(project, options);
+  const useModal = Boolean(options.useModal);
+  const externalUrl = project.project_url || ( /^https?:\/\//i.test(project.href || '') ? project.href : '');
   const modalAttrs = useModal
-    ? ` data-modal-title="${escapeHtml(project.title)}" data-modal-text="${escapeHtml(project.short_description || '')}"`
+    ? ` data-modal-title="${escapeHtml(project.title)}" data-modal-text="${escapeHtml(project.short_description || '')}"${externalUrl ? ` data-modal-url="${escapeHtml(externalUrl)}"` : ''}`
     : '';
-  const externalAttrs = project.project_url ? ' target="_blank" rel="noopener"' : '';
+  const externalAttrs = !useModal && project.project_url ? ' target="_blank" rel="noopener"' : '';
   const category = project.category || 'Proje';
 
   return `
     <article class="project-card reveal" data-category="${projectCategories(project)}">
       <a href="${escapeHtml(href)}" aria-label="${escapeHtml(project.title)} projesini incele"${modalAttrs}${externalAttrs}>
         ${renderProjectVisual(project, index)}
-        <div class="project-overlay"><span>${projectOverlayLabel(project)}</span></div>
+        <div class="project-overlay"><span>${projectOverlayLabel(project, options)}</span></div>
         <div class="project-info">
           <span class="tag">${escapeHtml(category)}</span>
           <h3>${escapeHtml(project.title)}</h3>

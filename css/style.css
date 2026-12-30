@@ -2620,6 +2620,10 @@ body.is-loaded .loader {
   box-shadow: var(--shadow);
 }
 
+.modal-card .form-actions {
+  margin-top: 18px;
+}
+
 .modal-close {
   float: right;
   width: 42px;
@@ -2759,6 +2763,25 @@ body.is-loaded .loader {
 .sidebar-box .pill {
   padding: 8px 12px;
   font-size: 0.8rem;
+}
+
+button.pill {
+  cursor: pointer;
+}
+
+button.pill.is-active {
+  background: var(--accent);
+}
+
+#blogEmpty {
+  margin-top: 18px;
+}
+
+.blog-card.is-hidden,
+.featured-post.is-hidden,
+.blog-card[hidden],
+.featured-post[hidden] {
+  display: none;
 }
 
 .sidebar-empty {
@@ -2998,6 +3021,35 @@ body.is-loaded .loader {
   border: 1px solid rgba(168, 204, 0, 0.32);
   border-radius: 16px;
   font-weight: 800;
+}
+
+.checkbox-card:has(input:checked) {
+  background: #eef8b8;
+  border-color: #7a9600;
+  box-shadow: inset 0 0 0 1px #7a9600;
+}
+
+.field-error {
+  min-height: 0;
+  margin: 6px 0 0;
+  color: #8a1f1f;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.checkbox-grid .field-error {
+  grid-column: 1 / -1;
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"],
+.form-consent input[aria-invalid="true"] {
+  border-color: #8a1f1f;
 }
 
 .case-hero-image {
@@ -3515,6 +3567,10 @@ body.is-loaded .loader {
   }
 }
 
+.reels-marquee-section {
+  overflow-x: clip;
+}
+
 .reels-marquee-section[hidden],
 .reels-marquee-section:empty {
   display: none !important;
@@ -3539,6 +3595,7 @@ body.is-loaded .loader {
 
 .reels-marquee-outer {
   width: 100%;
+  overflow-x: clip;
 }
 
 .reels-marquee-wrap {

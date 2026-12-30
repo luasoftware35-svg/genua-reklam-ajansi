@@ -167,30 +167,6 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") modal?.classList.remove("is-open");
 });
 
-const quoteForm = document.querySelector("#quoteForm");
-const quoteSteps = document.querySelectorAll(".quote-step");
-const progress = document.querySelector(".progress span");
-let quoteStepIndex = 0;
-
-const updateQuoteStep = () => {
-  quoteSteps.forEach((step, index) => step.classList.toggle("is-active", index === quoteStepIndex));
-  if (progress) progress.style.width = `${((quoteStepIndex + 1) / quoteSteps.length) * 100}%`;
-};
-
-quoteForm?.querySelectorAll("[data-next-step]").forEach((button) => {
-  button.addEventListener("click", () => {
-    quoteStepIndex = Math.min(quoteStepIndex + 1, quoteSteps.length - 1);
-    updateQuoteStep();
-  });
-});
-
-quoteForm?.querySelectorAll("[data-prev-step]").forEach((button) => {
-  button.addEventListener("click", () => {
-    quoteStepIndex = Math.max(quoteStepIndex - 1, 0);
-    updateQuoteStep();
-  });
-});
-
 document.querySelectorAll("[data-show-more-clients]").forEach((button) => {
   button.addEventListener("click", () => {
     const grid = document.querySelector(`#${button.getAttribute("aria-controls")}`);

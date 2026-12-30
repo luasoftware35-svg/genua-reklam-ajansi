@@ -4,7 +4,7 @@ window.GenuaServiceCatalog = [
     title: 'Dijital Reklam',
     description:
       'Denizli merkezli ekibimizle Google ve Meta kampanyalarınızı doğru hedefleme, teklif stratejisi ve düzenli optimizasyonla büyütürüz.',
-    href: 'dijital-reklam.html',
+    href: '/dijital-reklam',
     image: 'varlıklar/resimler/hizmetler/dijital-reklam.jpg',
     galleryTitle: 'Kampanya yönetimi ve performans odaklı reklam üretimi.',
     gallery: [
@@ -30,7 +30,7 @@ window.GenuaServiceCatalog = [
     title: 'Sosyal Medya',
     description:
       'İçerik takvimi, topluluk yönetimi ve yaratıcı kampanyalarla sosyal medya varlığınızı güçlendiririz.',
-    href: 'sosyal-medya.html',
+    href: '/sosyal-medya',
     image: 'varlıklar/resimler/hizmetler/sosyal-medya.jpg',
     galleryTitle: 'İçerik takvimi, kreatif üretim ve kanal bazlı strateji.',
     gallery: [
@@ -56,7 +56,7 @@ window.GenuaServiceCatalog = [
     title: 'Marka Tasarımı',
     description:
       'Kurumsal kimlik, görsel dil ve iletişim tonu ile markanızın pazarda net ayrışmasını sağlarız.',
-    href: 'marka-tasarim.html',
+    href: '/marka-tasarim',
     image: 'varlıklar/resimler/hizmetler/marka-tasarim.jpg',
     galleryTitle: 'Kimlik sistemi, görsel dil ve marka uygulamaları.',
     gallery: [
@@ -82,7 +82,7 @@ window.GenuaServiceCatalog = [
     title: 'İçerik Üretimi',
     description:
       'Fotoğraf, video, motion ve metin üretimiyle satışa, güvene ve etkileşime hizmet eden içerikler hazırlarız.',
-    href: 'icerik-uretimi.html',
+    href: '/icerik-uretimi',
     image: 'varlıklar/resimler/hizmetler/icerik-uretimi.jpg',
     galleryTitle: 'Fotoğraf, video, motion ve reklam içerik üretimi.',
     gallery: [
@@ -108,7 +108,7 @@ window.GenuaServiceCatalog = [
     title: 'SEO',
     description:
       'Teknik analiz, içerik planlama ve arama niyeti odaklı optimizasyonlarla organik görünürlüğünüzü artırırız.',
-    href: 'seo.html',
+    href: '/seo',
     image: 'varlıklar/resimler/hizmetler/seo.jpg',
     galleryTitle: 'Teknik SEO, içerik kümeleri ve organik büyüme.',
     gallery: [
@@ -134,7 +134,7 @@ window.GenuaServiceCatalog = [
     title: 'Web Tasarım',
     description:
       'Hızlı, erişilebilir, SEO uyumlu ve dönüşüm odaklı kurumsal web siteleri tasarlar ve geliştiririz.',
-    href: 'web-tasarim.html',
+    href: '/web-tasarim',
     image: 'varlıklar/resimler/hizmetler/web-tasarim.jpg',
     galleryTitle: 'UI/UX tasarım, geliştirme ve dönüşüm optimizasyonu.',
     gallery: [

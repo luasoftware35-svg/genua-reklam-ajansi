@@ -45,12 +45,24 @@ function bindModal() {
   const grid = document.querySelector('#portfolioGrid');
   if (!modal || !grid) return;
 
+  const modalLink = document.querySelector('#modalExternalLink');
+
   grid.addEventListener('click', (event) => {
     const link = event.target.closest('[data-modal-title]');
     if (!link) return;
     event.preventDefault();
     modalTitle.textContent = link.dataset.modalTitle || 'Proje';
     modalText.textContent = link.dataset.modalText || '';
+    const externalUrl = link.dataset.modalUrl || '';
+    if (modalLink) {
+      if (externalUrl) {
+        modalLink.href = externalUrl;
+        modalLink.hidden = false;
+      } else {
+        modalLink.removeAttribute('href');
+        modalLink.hidden = true;
+      }
+    }
     modal.classList.add('is-open');
     modalClose?.focus();
   });
@@ -108,7 +120,7 @@ async function loadPortfolio() {
     if (page) {
       heroEl.innerHTML = `
         <div class="container reveal">
-          <div class="breadcrumb"><a href="anasayfa.html">Ana Sayfa</a><span>/</span><span>Portföy</span></div>
+          <div class="breadcrumb"><a href="/anasayfa">Ana Sayfa</a><span>/</span><span>Portföy</span></div>
           <p class="eyebrow">${cards.escapeHtml(page.portfolio_hero_eyebrow || 'Seçilmiş İşler')}</p>
           <h1>${cards.escapeHtml(page.portfolio_hero_title || 'Stratejiyle başlayan, sonuçla kanıtlanan projeler.')}</h1>
           <p>${cards.escapeHtml(page.portfolio_hero_description || '')}</p>

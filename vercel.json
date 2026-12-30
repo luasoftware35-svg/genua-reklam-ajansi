@@ -71,6 +71,81 @@
       "source": "/blog-detay",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/anasayfa.html",
+      "destination": "/anasayfa",
+      "permanent": true
+    },
+    {
+      "source": "/dijital-reklam.html",
+      "destination": "/dijital-reklam",
+      "permanent": true
+    },
+    {
+      "source": "/sosyal-medya.html",
+      "destination": "/sosyal-medya",
+      "permanent": true
+    },
+    {
+      "source": "/marka-tasarim.html",
+      "destination": "/marka-tasarim",
+      "permanent": true
+    },
+    {
+      "source": "/icerik-uretimi.html",
+      "destination": "/icerik-uretimi",
+      "permanent": true
+    },
+    {
+      "source": "/seo.html",
+      "destination": "/seo",
+      "permanent": true
+    },
+    {
+      "source": "/web-tasarim.html",
+      "destination": "/web-tasarim",
+      "permanent": true
+    },
+    {
+      "source": "/projelerimiz.html",
+      "destination": "/projelerimiz",
+      "permanent": true
+    },
+    {
+      "source": "/portfolyo.html",
+      "destination": "/portfolyo",
+      "permanent": true
+    },
+    {
+      "source": "/vaka-analizi.html",
+      "destination": "/vaka-analizi",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/iletisim.html",
+      "destination": "/iletisim",
+      "permanent": true
+    },
+    {
+      "source": "/teklif-al.html",
+      "destination": "/teklif-al",
+      "permanent": true
+    },
+    {
+      "source": "/gizlilik-politikasi.html",
+      "destination": "/gizlilik-politikasi",
+      "permanent": true
+    },
+    {
+      "source": "/tesekkurler.html",
+      "destination": "/tesekkurler",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -153,6 +228,10 @@
     {
       "source": "/gizlilik-politikasi",
       "destination": "/gizlilik-politikasi.html"
+    },
+    {
+      "source": "/tesekkurler",
+      "destination": "/tesekkurler.html"
     },
     {
       "source": "/api/chat",

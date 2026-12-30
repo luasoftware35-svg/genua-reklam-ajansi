@@ -61,7 +61,7 @@ async function loadCaseStudy() {
   const slug = params.get('slug');
   const config = window.GenuaSupabase;
   if (!slug || !config?.url || !config?.key) {
-    window.location.replace('portfolyo.html');
+    window.location.replace('/portfolyo');
     return;
   }
 
@@ -78,7 +78,7 @@ async function loadCaseStudy() {
   const items = await response.json();
   const project = items?.[0];
   if (!project) {
-    window.location.replace('portfolyo.html');
+    window.location.replace('/portfolyo');
     return;
   }
 
@@ -100,8 +100,8 @@ async function loadCaseStudy() {
     heroEl.innerHTML = `
       <div class="container reveal">
         <div class="breadcrumb">
-          <a href="anasayfa.html">Ana Sayfa</a><span>/</span>
-          <a href="portfolyo.html">Portföy</a><span>/</span>
+          <a href="/anasayfa">Ana Sayfa</a><span>/</span>
+          <a href="/portfolyo">Portföy</a><span>/</span>
           <span>${escapeHtml(project.title)}</span>
         </div>
         <p class="eyebrow">Vaka Analizi</p>
