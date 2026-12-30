@@ -38,6 +38,8 @@ function initTestimonialSlider() {
 
   let activeSlide = 0;
   let timerId = null;
+  let paused = false;
+  const shell = document.querySelector('.testimonial-shell');
 
   const showSlide = (index) => {
     activeSlide = (index + cards.length) % cards.length;
@@ -45,12 +47,54 @@ function initTestimonialSlider() {
     dots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeSlide));
   };
 
-  prev.addEventListener('click', () => showSlide(activeSlide - 1));
-  next.addEventListener('click', () => showSlide(activeSlide + 1));
-  dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+  const stopRotation = () => {
+    paused = true;
+    if (timerId) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  };
 
-  if (timerId) window.clearInterval(timerId);
-  timerId = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+  const startRotation = () => {
+    if (paused || timerId) return;
+    timerId = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+  };
+
+  const pauseForInteraction = () => {
+    stopRotation();
+  };
+
+  const resumeIfIdle = () => {
+    const hovering = shell?.matches(':hover');
+    const focused = shell?.contains(document.activeElement);
+    if (hovering || focused) return;
+    paused = false;
+    startRotation();
+  };
+
+  prev.addEventListener('click', () => {
+    pauseForInteraction();
+    showSlide(activeSlide - 1);
+  });
+  next.addEventListener('click', () => {
+    pauseForInteraction();
+    showSlide(activeSlide + 1);
+  });
+  dots.forEach((dot, index) =>
+    dot.addEventListener('click', () => {
+      pauseForInteraction();
+      showSlide(index);
+    }),
+  );
+
+  shell?.addEventListener('mouseenter', pauseForInteraction);
+  shell?.addEventListener('mouseleave', resumeIfIdle);
+  shell?.addEventListener('focusin', pauseForInteraction);
+  shell?.addEventListener('focusout', () => {
+    window.setTimeout(resumeIfIdle, 0);
+  });
+
+  startRotation();
 }
 
 async function fetchTestimonials(config, select) {

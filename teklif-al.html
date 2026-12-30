@@ -34,21 +34,22 @@
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
-  <header class="site-header" id="siteHeader"><nav class="navbar container" aria-label="Ana navigasyon"><a class="brand" href="anasayfa.html" aria-label="Genua Dijital Medya Ajansı ana sayfa"><span class="brand-word"><span class="brand-char">g</span><span class="brand-char">e</span><span class="brand-char">n</span><span class="brand-char">u</span><span class="brand-char">a</span></span></a><button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="primaryMenu"><span></span><span></span><span></span></button><div class="nav-menu" id="primaryMenu"><a href="anasayfa.html">Ana Sayfa</a><a href="hakkimizda.html">Hakkımızda</a><a href="hizmetler.html">Hizmetler</a><a href="projelerimiz.html">Projelerimiz</a><a href="portfolyo.html">Portföy</a><a href="blog.html">Blog</a><a href="iletisim.html">İletişim</a><a class="nav-cta" href="teklif-al.html" aria-current="page">Teklif Al</a></div></nav></header>
-  <main id="main">
-    <section class="page-hero"><div class="container reveal"><div class="breadcrumb"><a href="anasayfa.html">Ana Sayfa</a><span>/</span><span>Teklif Al</span></div><p class="eyebrow">Brief Formu</p><h1>İhtiyacınızı anlayalım, size net bir yol haritası hazırlayalım.</h1><p>Formu doldurduktan sonra ekibimiz proje kapsamını değerlendirir ve size uygulanabilir bir teklif akışıyla dönüş yapar.</p></div></section>
+  <header class="site-header" id="siteHeader"><nav class="navbar container" aria-label="Ana navigasyon"><a class="brand" href="/anasayfa" aria-label="Genua Dijital Medya Ajansı ana sayfa"><span class="brand-word"><span class="brand-char">g</span><span class="brand-char">e</span><span class="brand-char">n</span><span class="brand-char">u</span><span class="brand-char">a</span></span></a><button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="primaryMenu"><span></span><span></span><span></span></button><div class="nav-menu" id="primaryMenu"><a href="/anasayfa">Ana Sayfa</a><a href="/hakkimizda">Hakkımızda</a><a href="/hizmetler">Hizmetler</a><a href="/projelerimiz">Projelerimiz</a><a href="/portfolyo">Portföy</a><a href="/blog">Blog</a><a href="/iletisim">İletişim</a><a class="nav-cta" href="/teklif-al" aria-current="page">Teklif Al</a></div></nav></header>
+  <main id="main" tabindex="-1">
+    <section class="page-hero"><div class="container reveal"><div class="breadcrumb"><a href="/anasayfa">Ana Sayfa</a><span>/</span><span>Teklif Al</span></div><p class="eyebrow">Brief Formu</p><h1>İhtiyacınızı anlayalım, size net bir yol haritası hazırlayalım.</h1><p>Formu doldurduktan sonra ekibimiz proje kapsamını değerlendirir ve size uygulanabilir bir teklif akışıyla dönüş yapar.</p></div></section>
     <section class="section-padding"><div class="container quote-layout">
-      <form class="form-card reveal" id="quoteForm">
+      <form class="form-card reveal" id="quoteForm" novalidate>
         <div class="progress" aria-label="Form ilerleme durumu"><span></span></div>
         <section class="quote-step is-active" aria-labelledby="stepOne">
           <div class="section-heading"><p class="eyebrow">Adım 1</p><h2 id="stepOne">Ne istiyorsunuz?</h2></div>
           <div class="checkbox-grid">
-            <label class="checkbox-card"><input type="checkbox" name="service" value="Dijital Reklam"> Dijital Reklam</label>
+            <label class="checkbox-card"><input type="checkbox" name="service" value="Dijital Reklam" aria-describedby="service-error"> Dijital Reklam</label>
             <label class="checkbox-card"><input type="checkbox" name="service" value="Sosyal Medya"> Sosyal Medya</label>
             <label class="checkbox-card"><input type="checkbox" name="service" value="Marka Tasarımı"> Marka Tasarımı</label>
             <label class="checkbox-card"><input type="checkbox" name="service" value="İçerik Üretimi"> İçerik Üretimi</label>
             <label class="checkbox-card"><input type="checkbox" name="service" value="SEO"> SEO</label>
             <label class="checkbox-card"><input type="checkbox" name="service" value="Web Tasarım"> Web Tasarım</label>
+            <p class="field-error" id="service-error"></p>
           </div>
           <div class="form-actions"><button class="btn btn-primary" type="button" data-next-step>Devam Et</button></div>
         </section>
@@ -68,19 +69,20 @@
             <label class="field"><span>E-posta</span><input type="email" name="email" required placeholder="ornek@firma.com"></label>
             <label class="field"><span>Telefon</span><input type="tel" name="phone" placeholder="+90 5xx xxx xx xx"></label>
             <label class="field full"><span>Ek Notlar</span><textarea name="note" placeholder="Hedeflerinizi, mevcut kanallarınızı veya önceliklerinizi yazabilirsiniz."></textarea></label>
-            <label class="form-consent full"><input type="checkbox" name="privacy_consent" required><span><a href="gizlilik-politikasi.html" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum; kişisel verilerimin teklif sürecinde işlenmesini kabul ediyorum.</span></label>
+            <label class="form-consent full"><input type="checkbox" name="privacy_consent" required><span><a href="/gizlilik-politikasi" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum; kişisel verilerimin teklif sürecinde işlenmesini kabul ediyorum.</span></label>
           </div>
           <div class="form-actions"><button class="btn" type="button" data-prev-step>Geri</button><button class="btn btn-primary" type="submit">Teklif Talebini Gönder</button></div>
+          <p class="form-message" role="status"></p>
         </section>
       </form>
       <aside class="pricing-note reveal"><span class="icon-badge">?</span><h2>Süreç nasıl ilerler?</h2><ul class="check-list"><li>Form gönderildikten sonra brief ekibimiz tarafından incelenir.</li><li>İhtiyaç duyulursa 30 dakikalık keşif toplantısı planlanır.</li><li>Kapsam, zaman çizelgesi ve teklif dosyası size iletilir.</li></ul><p>Genellikle 1 iş günü içinde dönüş yapıyoruz.</p></aside>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><a class="brand footer-logo" href="anasayfa.html" aria-label="Genua Dijital Medya Ajansı ana sayfa"><span class="brand-word"><span class="brand-char">g</span><span class="brand-char">e</span><span class="brand-char">n</span><span class="brand-char">u</span><span class="brand-char">a</span></span></a><p>Projenizi anlatın, size doğru büyüme rotasını çıkaralım.</p></div><div><h2>Hizmetler</h2>
+  <footer class="site-footer"><div class="container footer-grid"><div class="footer-brand"><a class="brand footer-logo" href="/anasayfa" aria-label="Genua Dijital Medya Ajansı ana sayfa"><span class="brand-word"><span class="brand-char">g</span><span class="brand-char">e</span><span class="brand-char">n</span><span class="brand-char">u</span><span class="brand-char">a</span></span></a><p>Projenizi anlatın, size doğru büyüme rotasını çıkaralım.</p></div><div><h2>Hizmetler</h2>
         <ul>
-          <li><a href="dijital-reklam.html">Dijital Reklam</a></li><li><a href="sosyal-medya.html">Sosyal Medya</a></li><li><a href="marka-tasarim.html">Marka Tasarımı</a></li><li><a href="icerik-uretimi.html">İçerik Üretimi</a></li><li><a href="seo.html">SEO</a></li><li><a href="web-tasarim.html">Web Tasarım</a></li>
-        </ul></div><div><h2>Hızlı Linkler</h2><ul><li><a href="denizli-reklam-ajansi.html">Denizli Reklam Ajansı</a></li>
-          <li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="portfolyo.html">Portföy</a></li><li><a href="blog.html">Blog</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div><div><h2>İletişim</h2><ul><li><a href="mailto:hello@genuadigital.com">hello@genuadigital.com</a></li><li><a href="tel:+905511245306">0551 124 53 06</a></li><li class="footer-address"><strong>Merkez Ofis</strong> <span data-office-address>Yeni, Menderes Blv. No: 7A D:3, 20030 Denizli Merkezefendi/Denizli</span></li><li class="footer-address"><strong>Stüdyo</strong> <span data-studio-address>Denizli Yenişehir, Ladik Evler Sitesi, 56. Sk. No: 1 M</span></li></ul></div></div><div class="container footer-bottom"><p>© 2026 Genua Reklam Ajansı.</p><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></div></footer>
+          <li><a href="/dijital-reklam">Dijital Reklam</a></li><li><a href="/sosyal-medya">Sosyal Medya</a></li><li><a href="/marka-tasarim">Marka Tasarımı</a></li><li><a href="/icerik-uretimi">İçerik Üretimi</a></li><li><a href="/seo">SEO</a></li><li><a href="/web-tasarim">Web Tasarım</a></li>
+        </ul></div><div><h2>Hızlı Linkler</h2><ul><li><a href="/denizli-reklam-ajansi">Denizli Reklam Ajansı</a></li>
+          <li><a href="/hakkimizda">Hakkımızda</a></li><li><a href="/portfolyo">Portföy</a></li><li><a href="/blog">Blog</a></li><li><a href="/iletisim">İletişim</a></li></ul></div><div><h2>İletişim</h2><ul><li><a href="mailto:hello@genuadigital.com">hello@genuadigital.com</a></li><li><a href="tel:+905511245306">0551 124 53 06</a></li><li class="footer-address"><strong>Merkez Ofis</strong> <span data-office-address>Yeni, Menderes Blv. No: 7A D:3, 20030 Denizli Merkezefendi/Denizli</span></li><li class="footer-address"><strong>Stüdyo</strong> <span data-studio-address>Denizli Yenişehir, Ladik Evler Sitesi, 56. Sk. No: 1 M</span></li></ul></div></div><div class="container footer-bottom"><p>© 2026 Genua Reklam Ajansı.</p><a href="/gizlilik-politikasi">Gizlilik Politikası</a></div></footer>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/site-settings.js" defer></script>

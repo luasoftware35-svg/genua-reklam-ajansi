@@ -132,9 +132,13 @@ async function fetchPosts(config, select, extra = '') {
   return Array.isArray(items) ? items : null;
 }
 
+function postFilterAttrs(post) {
+  return `data-blog-title="${escapeHtml(post.title || '')}" data-blog-excerpt="${escapeHtml(post.excerpt || '')}" data-blog-category="${escapeHtml(post.category || '')}"`;
+}
+
 function renderFeatured(post) {
   return `
-    <article class="featured-post reveal">
+    <article class="featured-post reveal" ${postFilterAttrs(post)}>
       ${coverMarkup(post.cover_image_url, post.title)}
       <div>
         <span class="tag">Öne Çıkan</span>
@@ -152,7 +156,7 @@ function renderFeatured(post) {
 function renderCard(post) {
   const readTime = post.read_time_minutes ? `${post.read_time_minutes} dk` : '';
   return `
-    <a class="blog-card reveal" href="${detailUrl(post.slug)}">
+    <a class="blog-card reveal" href="${detailUrl(post.slug)}" ${postFilterAttrs(post)}>
       ${coverMarkup(post.cover_image_url, post.title)}
       <span class="tag">${escapeHtml(post.category || 'Blog')}</span>
       <h3>${escapeHtml(post.title)}</h3>
@@ -239,12 +243,64 @@ async function loadBlogList() {
 
   if (categoriesEl) {
     const categories = [...new Set(posts.map((post) => post.category).filter(Boolean))];
-    categoriesEl.innerHTML = categories
-      .map((category) => `<span class="pill">${escapeHtml(category)}</span>`)
-      .join('');
+    categoriesEl.innerHTML = [
+      `<button class="pill is-active" type="button" data-blog-category="">Tümü</button>`,
+      ...categories.map(
+        (category) =>
+          `<button class="pill" type="button" data-blog-category="${escapeHtml(category)}">${escapeHtml(category)}</button>`,
+      ),
+    ].join('');
   }
 
+  bindBlogFilters();
   observeReveal();
+}
+
+function normalizeBlogText(value) {
+  return String(value || '').toLocaleLowerCase('tr');
+}
+
+function bindBlogFilters() {
+  const searchEl = document.querySelector('#blogSearch');
+  const categoriesEl = document.querySelector('#blogCategories');
+  const emptyEl = document.querySelector('#blogEmpty');
+  let activeCategory = '';
+
+  const applyFilters = () => {
+    const query = normalizeBlogText(searchEl?.value || '').trim();
+    const items = [
+      ...document.querySelectorAll('#blogFeatured [data-blog-title]'),
+      ...document.querySelectorAll('#blogGrid [data-blog-title]'),
+    ];
+    let visibleCount = 0;
+
+    items.forEach((item) => {
+      const haystack = normalizeBlogText(`${item.dataset.blogTitle || ''} ${item.dataset.blogExcerpt || ''}`);
+      const category = item.dataset.blogCategory || '';
+      const matchesQuery = !query || haystack.includes(query);
+      const matchesCategory =
+        !activeCategory || normalizeBlogText(category) === normalizeBlogText(activeCategory);
+      const visible = matchesQuery && matchesCategory;
+      item.hidden = !visible;
+      item.classList.toggle('is-hidden', !visible);
+      if (visible) visibleCount += 1;
+    });
+
+    if (emptyEl) emptyEl.hidden = visibleCount > 0;
+  };
+
+  searchEl?.addEventListener('input', applyFilters);
+  searchEl?.form?.addEventListener('submit', (event) => event.preventDefault());
+
+  categoriesEl?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-blog-category]');
+    if (!button) return;
+    activeCategory = button.dataset.blogCategory || '';
+    categoriesEl.querySelectorAll('[data-blog-category]').forEach((item) => {
+      item.classList.toggle('is-active', item === button);
+    });
+    applyFilters();
+  });
 }
 
 async function loadBlogDetail() {
